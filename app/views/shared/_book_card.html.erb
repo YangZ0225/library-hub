@@ -1,0 +1,17 @@
+<div class="book-card">
+  <h3><%= link_to book.title, book_path(book) %></h3>
+  <p class="author">by <%= book.author %></p>
+  <p class="categories">
+    <% book.categories.each do |cat| %>
+      <span class="tag"><%= cat.name %></span>
+    <% end %>
+  </p>
+  <p class="availability">
+    <% if book.available? %>
+      <span class="available">Available (<%= book.available_copies %>)</span>
+    <% else %>
+      <span class="unavailable">Not Available</span>
+    <% end %>
+  </p>
+  <p class="rating">Rating: <%= book.average_rating %>/5</p>
+</div>

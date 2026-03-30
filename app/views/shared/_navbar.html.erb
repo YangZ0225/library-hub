@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <%= link_to "LibraryHub", root_path %>
+  </div>
+  <div class="nav-links">
+    <%= link_to "Books", books_path %>
+    <%= link_to "Categories", categories_path %>
+    <% if user_signed_in? %>
+      <%= link_to "My Borrows", borrows_path %>
+      <%= link_to current_user.name, user_path(current_user) %>
+      <% if current_user.admin? %>
+        <%= link_to "Add Book", new_book_path %>
+      <% end %>
+      <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn-logout" %>
+    <% else %>
+      <%= link_to "Login", new_user_session_path %>
+      <%= link_to "Sign Up", new_user_registration_path %>
+    <% end %>
+  </div>
+</nav>

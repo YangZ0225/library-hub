@@ -1,0 +1,38 @@
+<div class="profile">
+  <h1><%= @user.name %></h1>
+  <p>Email: <%= @user.email %></p>
+  <p>Role: <%= @user.role %></p>
+  <% if current_user == @user %>
+    <%= link_to "Edit Profile", edit_user_path(@user), class: "btn" %>
+  <% end %>
+
+  <h2>Borrow History</h2>
+  <% if @borrows.any? %>
+    <table class="table">
+      <tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th></tr>
+      <% @borrows.each do |borrow| %>
+        <tr>
+          <td><%= link_to borrow.book.title, book_path(borrow.book) %></td>
+          <td><%= borrow.borrowed_at %></td>
+          <td><%= borrow.due_date %></td>
+          <td><span class="status-<%= borrow.status %>"><%= borrow.status %></span></td>
+        </tr>
+      <% end %>
+    </table>
+  <% else %>
+    <p>No borrow history yet.</p>
+  <% end %>
+
+  <h2>My Reviews</h2>
+  <% if @reviews.any? %>
+    <% @reviews.each do |review| %>
+      <div class="review-item">
+        <p><strong><%= link_to review.book.title, book_path(review.book) %></strong></p>
+        <p>Rating: <%= "★" * review.rating %></p>
+        <p><%= review.content %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p>No reviews yet.</p>
+  <% end %>
+</div>

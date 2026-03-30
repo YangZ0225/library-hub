@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  author: MyString
+  isbn: MyString
+  description: MyText
+  total_copies: 1
+  available_copies: 1
+
+two:
+  title: MyString
+  author: MyString
+  isbn: MyString
+  description: MyText
+  total_copies: 1
+  available_copies: 1

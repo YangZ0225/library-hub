@@ -1,0 +1,29 @@
+<div class="auth-form">
+  <h1>Edit Profile</h1>
+  <%= form_with model: @user, local: true do |f| %>
+    <% if @user.errors.any? %>
+      <div class="errors">
+        <% @user.errors.full_messages.each do |msg| %>
+          <p><%= msg %></p>
+        <% end %>
+      </div>
+    <% end %>
+    <div class="form-group">
+      <%= f.label :name %>
+      <%= f.text_field :name %>
+    </div>
+    <div class="form-group">
+      <%= f.label :email %>
+      <%= f.email_field :email %>
+    </div>
+    <div class="form-group">
+      <%= f.label :password, "New Password (leave blank to keep current)" %>
+      <%= f.password_field :password %>
+    </div>
+    <div class="form-group">
+      <%= f.label :password_confirmation, "Confirm New Password" %>
+      <%= f.password_field :password_confirmation %>
+    </div>
+    <%= f.submit "Update Profile", class: "btn btn-primary" %>
+  <% end %>
+</div>

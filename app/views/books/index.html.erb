@@ -1,0 +1,27 @@
+<div class="page-header">
+  <h1>Library Books</h1>
+  <% if admin? %>
+    <%= link_to "Add New Book", new_book_path, class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<div class="search-filter">
+  <%= form_with url: books_path, method: :get, local: true do |f| %>
+    <%= f.text_field :search, value: params[:search], placeholder: "Search by title or author..." %>
+    <%= f.select :category_id,
+        options_from_collection_for_select(@categories, :id, :name, params[:category_id]),
+        { include_blank: "All Categories" } %>
+    <%= f.submit "Search" %>
+    <%= link_to "Clear", books_path %>
+  <% end %>
+</div>
+
+<div class="books-grid">
+  <% if @books.any? %>
+    <% @books.each do |book| %>
+      <%= render "shared/book_card", book: book %>
+    <% end %>
+  <% else %>
+    <p>No books found.</p>
+  <% end %>
+</div>

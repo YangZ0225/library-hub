@@ -1,0 +1,41 @@
+<h1>Borrows#index</h1>
+<p>Find me in app/views/borrows/index.html.erb</p>
+<h1><%= admin? ? "All Borrows" : "My Borrows" %></h1>
+<% if @borrows.any? %>
+  <table class="table">
+    <thead>
+      <tr>
+        <% if admin? %><th>User</th><% end %>
+        <th>Book</th><th>Borrowed</th><th>Due Date</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @borrows.each do |borrow| %>
+        <tr>
+          <% if admin? %>
+            <td><%= borrow.user.name %></td>
+          <% end %>
+          <td><%= link_to borrow.book.title, book_path(borrow.book) %></td>
+          <td><%= borrow.borrowed_at %></td>
+          <td><%= borrow.due_date %></td>
+          <td><span class="status-<%= borrow.status %>"><%= borrow.status %></span></td>
+          <td>
+            <% if borrow.status == "active" %>
+              <%= button_to "Return",
+                  borrow_path(borrow),
+                  method: :patch,
+                  params: { borrow: { status: "returned" } },
+                  class: "btn-small btn-warning" %>
+            <% end %>
+            <% if admin? %>
+              <%= button_to "Delete", borrow_path(borrow), method: :delete,
+                  data: { confirm: "Sure?" }, class: "btn-small btn-danger" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No borrow records found.</p>
+<% end %>

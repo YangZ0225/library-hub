@@ -1,0 +1,13 @@
+<h1><%= @category.name %></h1>
+<p><%= @category.description %></p>
+<h2>Books in this category</h2>
+<div class="books-grid">
+  <% if @books.any? %>
+    <% @books.each do |book| %>
+      <%= render "shared/book_card", book: book %>
+    <% end %>
+  <% else %>
+    <p>No books in this category yet.</p>
+  <% end %>
+</div>
+<%= link_to "Back to Categories", categories_path %>

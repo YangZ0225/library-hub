@@ -1,0 +1,74 @@
+<div class="book-detail">
+  <div class="book-info">
+    <h1><%= @book.title %></h1>
+    <p><strong>Author:</strong> <%= @book.author %></p>
+    <p><strong>ISBN:</strong> <%= @book.isbn %></p>
+    <p><strong>Categories:</strong>
+      <% @book.categories.each do |cat| %>
+        <%= link_to cat.name, category_path(cat) %>
+      <% end %>
+    </p>
+    <p><strong>Available:</strong> <%= @book.available_copies %> / <%= @book.total_copies %></p>
+    <p><strong>Average Rating:</strong> <%= @book.average_rating %>/5</p>
+    <p><%= @book.description %></p>
+
+    <div class="book-actions">
+      <% if logged_in? %>
+        <% if @user_borrow %>
+          <%= button_to "Return Book",
+              borrow_path(@user_borrow),
+              method: :patch,
+              params: { borrow: { status: "returned" } },
+              class: "btn btn-warning" %>
+        <% elsif @book.available? %>
+          <%= button_to "Borrow This Book",
+              book_borrows_path(@book),
+              method: :post,
+              class: "btn btn-primary" %>
+        <% else %>
+          <span class="unavailable">Currently Unavailable</span>
+        <% end %>
+      <% end %>
+
+      <% if admin? %>
+        <%= link_to "Edit", edit_book_path(@book), class: "btn" %>
+        <%= button_to "Delete", book_path(@book), method: :delete,
+            data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="reviews-section">
+    <h2>Reviews (<%= @reviews.count %>)</h2>
+    <% if logged_in? && !@book.reviews.exists?(user: current_user) %>
+      <div class="review-form">
+        <h3>Write a Review</h3>
+        <%= form_with model: [@book, @review], local: true do |f| %>
+          <div class="form-group">
+            <%= f.label :rating %>
+            <%= f.select :rating, (1..5).map { |i| ["#{i} Star#{i > 1 ? 's' : ''}", i] } %>
+          </div>
+          <div class="form-group">
+            <%= f.label :content %>
+            <%= f.text_area :content, rows: 4, placeholder: "Write your review..." %>
+          </div>
+          <%= f.submit "Submit Review", class: "btn btn-primary" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% @reviews.each do |review| %>
+      <div class="review">
+        <p><strong><%= review.user.name %></strong>
+          <span class="stars"><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></span>
+        </p>
+        <p><%= review.content %></p>
+        <p class="review-date"><%= review.created_at.strftime("%B %d, %Y") %></p>
+        <% if admin? || review.user == current_user %>
+          <%= button_to "Delete", book_review_path(@book, review),
+              method: :delete, class: "btn-small btn-danger" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

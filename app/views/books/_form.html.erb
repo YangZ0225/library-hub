@@ -1,0 +1,42 @@
+<%= form_with model: book, local: true do |f| %>
+  <% if book.errors.any? %>
+    <div class="errors">
+      <% book.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+  <div class="form-group">
+    <%= f.label :author %>
+    <%= f.text_field :author %>
+  </div>
+  <div class="form-group">
+    <%= f.label :isbn, "ISBN" %>
+    <%= f.text_field :isbn %>
+  </div>
+  <div class="form-group">
+    <%= f.label :description %>
+    <%= f.text_area :description, rows: 4 %>
+  </div>
+  <div class="form-group">
+    <%= f.label :total_copies %>
+    <%= f.number_field :total_copies, min: 0 %>
+  </div>
+  <div class="form-group">
+    <%= f.label :available_copies %>
+    <%= f.number_field :available_copies, min: 0 %>
+  </div>
+  <div class="form-group">
+    <%= f.label :category_ids, "Categories" %>
+    <%= f.collection_check_boxes :category_ids, @categories, :id, :name do |cb| %>
+      <label><%= cb.check_box %> <%= cb.text %></label>
+    <% end %>
+  </div>
+
+  <%= f.submit class: "btn btn-primary" %>
+<% end %>

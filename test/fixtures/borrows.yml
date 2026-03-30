@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  book: one
+  borrowed_at: 2026-03-29
+  due_date: 2026-03-29
+  returned_at: 2026-03-29
+  status: MyString
+
+two:
+  user: two
+  book: two
+  borrowed_at: 2026-03-29
+  due_date: 2026-03-29
+  returned_at: 2026-03-29
+  status: MyString
