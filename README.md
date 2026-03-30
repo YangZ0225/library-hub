@@ -1,7 +1,19 @@
 # LibraryHub — Online Library Management System
 
+🌐 **Live Demo:** https://libraryhub-yangzhao-1b53d70f2081.herokuapp.com/
+
+| Name | Email | Password | Role |
+|---|---|---|---|
+| Admin User | admin@libraryhub.com | password123 | admin |
+| Alice Smith | alice@example.com | password123 | user |
+| Bob Jones | bob@example.com | password123 | user |
+
+
+
 > SEP 759 Prototyping Web Applications — Final Project (Phase 1 & 2)
 > McMaster University, Winter 2026
+
+
 
 ---
 
@@ -48,7 +60,7 @@ The project is built in two phases:
 | DRY using partials | ✅ | `_navbar`, `_flash`, `_book_card`, `_form` (books & categories) |
 | No Devise in Phase 1 | ✅ | Custom auth from scratch |
 | Application is functional | ✅ | All CRUD operations working |
-| Hosted on Heroku | See Section 9 | |
+| Hosted on Heroku | ✅ | https://libraryhub-yangzhao-1b53d70f2081.herokuapp.com/ |
 | CSS in stylesheet (no inline) | ✅ | All styles in application.css |
 | Seed data | ✅ | `rails db:seed` — 3 users, 4 books, 4 categories, borrows, reviews |
 | Test accounts | ✅ | See Section 6 |
@@ -176,8 +188,8 @@ Make sure you have the following installed:
 ### Step 1 — Clone the repository
 
 ```bash
-git clone <your-repo-url>
-cd library_hub
+git clone https://github.com/YangZ0225/library-hub.git
+cd library-hub
 ```
 
 ### Step 2 — Install dependencies
@@ -557,7 +569,7 @@ heroku run rails db:seed
 heroku open
 ```
 
-The live URL will be: `https://library-hub-yourname.herokuapp.com`
+The live URL will be: `https://libraryhub-yangzhao-1b53d70f2081.herokuapp.com/`
 
 ---
 
